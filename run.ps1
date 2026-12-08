@@ -32,7 +32,7 @@ function Test-ControlPanel {
 }
 
 if (Test-ControlPanel) {
-    Write-Host "Stopping the existing ethan-api-overrider session..."
+    Write-Host "Stopping the existing ResponseSwitch session..."
     try {
         Invoke-RestMethod -Uri ($url + "api/shutdown") -Method Post -TimeoutSec 10 | Out-Null
     } catch {
@@ -110,7 +110,7 @@ Set-Content -LiteralPath $stamp -Value $currentHash -NoNewline
 # Each launch starts with an empty capture view; saved rules and settings remain.
 Set-Content -LiteralPath (Join-Path $PSScriptRoot "captures.jsonl") -Value "" -NoNewline
 
-Write-Host "Starting ethan-api-overrider..."
+Write-Host "Starting ResponseSwitch..."
 $process = Start-Process -FilePath $venvPython -ArgumentList "app.py" -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $PSScriptRoot "app.stdout.log") -RedirectStandardError (Join-Path $PSScriptRoot "app.stderr.log") -PassThru
 for ($attempt = 0; $attempt -lt 100; $attempt++) {
     if (Test-ControlPanel) {

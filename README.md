@@ -1,10 +1,12 @@
-# ethan-api-overrider
+# ResponseSwitch
 
-A local browser interface for inspecting HTTP or HTTPS calls through mitmproxy and overriding future responses. The live stream shows captured request and response headers and body previews. Select a call and click **Create override** to draft a rule from its URL, method, and response. Rules match by request method and exact URL, URL prefix, or exact path. Overlapping enabled rules are rejected with a conflict warning. Rule edits are picked up on the next request.
+**Capture API calls. Control what comes back, and when.**
+
+ResponseSwitch is a local browser interface for inspecting HTTP or HTTPS calls through mitmproxy and overriding future responses. The live stream shows captured request and response headers and body previews. Select a call and click **Create override** to draft a rule from its URL, method, and response. Rules match by request method and exact URL, URL prefix, or exact path. Overlapping enabled rules are rejected with a conflict warning. Rule edits are picked up on the next request.
 
 ## Launch
 
-Double-click **Launch ethan-api-overrider.cmd**. It creates `.venv` if needed, installs dependencies only when missing or when `requirements.txt` changes, starts the control panel, and opens <http://127.0.0.1:8765>. Each launch stops the existing control panel and capture proxy, clears the old capture view, and starts a new session. Saved rules and settings remain. Python 3.12 or newer is required; the Windows `py` launcher selects the newest installed Python 3.
+Double-click **Launch ResponseSwitch.cmd**. It creates `.venv` if needed, installs dependencies only when missing or when `requirements.txt` changes, starts the control panel, and opens <http://127.0.0.1:8765>. Each launch stops the existing control panel and capture proxy, clears the old capture view, and starts a new session. Saved rules and settings remain. Python 3.12 or newer is required; the Windows `py` launcher selects the newest installed Python 3.
 
 1. Select Chrome, Edge, Firefox, or all local apps, then click **Start capture**. For Chrome or Edge started with remote debugging enabled (ports 9222 and 9223), choose a tab in **Specific browser tab** to filter the stream by that tab's host. Capture follows the selected browser process, so the tab picker filters the displayed calls by URL and does not isolate traffic before it reaches mitmproxy. Reload the site to generate fresh calls.
 2. For HTTPS interception, trust mitmproxy's local CA certificate. If it is not already trusted, use mitmproxy's certificate instructions at <http://mitm.it>. The **Manual proxy** mode remains available for apps explicitly configured to use `127.0.0.1:8080`.
