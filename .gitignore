@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+captures.jsonl
+proxy.log
+app.stdout.log
+app.stderr.log
+stage_commands.jsonl
+stage_status.json
+/capture.json
+/proxy.json
+/rules.json
