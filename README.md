@@ -1,6 +1,6 @@
 # ResponseSwitch
 
-**Capture API calls. Control what comes back, and when.**
+A tool to selectively capture/override API calls by method.
 
 ResponseSwitch is a local browser interface for inspecting HTTP or HTTPS calls through mitmproxy and overriding future responses. The live stream shows captured request and response headers and body previews. Select a call and click **Create override** to draft a rule from its URL, method, and response. Rules match by request method and exact URL, URL prefix, or exact path. Overlapping enabled rules are rejected with a conflict warning. Rule edits are picked up on the next request.
 
